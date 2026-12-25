@@ -1,9 +1,14 @@
+
+/* =================================
+   LOADING DOTS ANIMATION
+================================= */
+
 .dot {
+  display: inline-block;
   width: 5px;
   height: 5px;
-  background-color: #04232e; /* cyan-900 */
+  background-color: #04232e;
   border-radius: 50%;
-  display: inline-block;
   animation: smoothBounce 1.4s infinite ease-in-out;
 }
 
@@ -17,39 +22,74 @@
 
 @keyframes smoothBounce {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0);
     opacity: 0.3;
   }
+
   50% {
-    transform: translateY(-10px); 
+    transform: translateY(-10px);
     opacity: 1;
   }
 }
 
-header{
-  background: rgba(2,44,34,.85);
-backdrop-filter: blur(12px);
+/* =================================
+   HEADER GLASS EFFECT
+================================= */
+
+header {
+  background: rgba(2, 44, 34, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
+
+/* =================================
+   INPUT PLACEHOLDER
+================================= */
+
 input::placeholder {
-  color: #77797d !important; /* Tailwind gray-200 */
+  color: #77797d !important;
+  opacity: 1;
 }
 
- .ant-input-password-icon {
-  color: #b9c0ca !important; /* gray-300 */
+/* =================================
+   ANT DESIGN PASSWORD ICON
+================================= */
+
+.ant-input-password-icon {
+  color: #b9c0ca !important;
+  transition: color 0.25s ease;
 }
 
- .ant-input-password-icon:hover {
-  color: #22d3ee !important; /* cyan-400 */
+.ant-input-password-icon:hover {
+  color: #22d3ee !important;
 }
+
+/* =================================
+   ATTENDANCE FADE-UP ANIMATION
+================================= */
 
 @keyframes attendanceFadeUp {
   from {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+
+  .ant-input-password-icon {
+    transition: none;
+  }
+}
