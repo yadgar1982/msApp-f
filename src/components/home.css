@@ -1,0 +1,55 @@
+.dot {
+  width: 5px;
+  height: 5px;
+  background-color: #04232e; /* cyan-900 */
+  border-radius: 50%;
+  display: inline-block;
+  animation: smoothBounce 1.4s infinite ease-in-out;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes smoothBounce {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-10px); 
+    opacity: 1;
+  }
+}
+
+header{
+  background: rgba(2,44,34,.85);
+backdrop-filter: blur(12px);
+}
+input::placeholder {
+  color: #77797d !important; /* Tailwind gray-200 */
+}
+
+ .ant-input-password-icon {
+  color: #b9c0ca !important; /* gray-300 */
+}
+
+ .ant-input-password-icon:hover {
+  color: #22d3ee !important; /* cyan-400 */
+}
+
+@keyframes attendanceFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

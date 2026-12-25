@@ -1,0 +1,325 @@
+.ant-form-item {
+    margin-bottom: 2px !important;
+}
+
+.ant-form-vertical .ant-form-item-label {
+    padding-bottom: 1px !important;
+}
+
+.ant-form-vertical .ant-form-item-label > label {
+    margin-bottom: 0 !important;
+    line-height: 1 !important;
+    font-size: 12px !important;
+}
+
+
+/* ==================================================
+   FINAL AMOUNT INPUT
+================================================== */
+
+.final-amount-input .ant-input-number-input {
+    color: #ef4444 !important;
+    -webkit-text-fill-color: #bc7070 !important;
+
+    font-size: 18px !important;
+    font-weight: 700 !important;
+
+    text-align: left !important;
+}
+
+.final-amount-input.ant-input-number-disabled
+    .ant-input-number-input {
+    color: #ef4444 !important;
+    -webkit-text-fill-color: #ef4444 !important;
+    opacity: 1 !important;
+}
+
+
+/* ==================================================
+   ACCOUNT STATEMENT PRINT CONTAINER
+================================================== */
+
+.print-only-container {
+    display: none !important;
+}
+
+.statement-print-root {
+    display: none !important;
+}
+
+
+/* ==================================================
+   ACCOUNT STATEMENT PRINT
+================================================== */
+
+@media print {
+
+    /* PAGE */
+    @page {
+        size: A4 landscape;
+        margin: 8mm 5mm;
+    }
+
+    /* BODY */
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+
+        background: #ffffff !important;
+    }
+
+
+    /* HIDE NORMAL APPLICATION */
+    body > * {
+        visibility: hidden !important;
+    }
+
+
+    /* SHOW ONLY STATEMENT */
+    .print-only-container,
+    .print-only-container * {
+        visibility: visible !important;
+    }
+
+
+    /* STATEMENT CONTAINER */
+    .print-only-container {
+        display: block !important;
+
+        position: absolute !important;
+
+        left: 0 !important;
+        top: 0 !important;
+
+        width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        overflow: visible !important;
+
+        background: #ffffff !important;
+
+        page-break-before: auto !important;
+        page-break-after: auto !important;
+        break-before: auto !important;
+        break-after: auto !important;
+    }
+
+
+    /* STATEMENT ROOT */
+    .statement-print-root {
+        display: block !important;
+
+        position: static !important;
+
+        width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        overflow: visible !important;
+
+        page-break-before: auto !important;
+        page-break-after: auto !important;
+
+        break-before: auto !important;
+        break-after: auto !important;
+
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+    }
+
+
+    /* PRINT LAYOUT */
+    .print-layout {
+        width: 100% !important;
+
+        max-width: none !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        margin: 0 !important;
+        padding: 5mm !important;
+
+        overflow: visible !important;
+
+        box-sizing: border-box !important;
+
+        page-break-before: auto !important;
+        page-break-after: auto !important;
+
+        break-before: auto !important;
+        break-after: auto !important;
+
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+    }
+
+
+    /* TABLE CONTAINER */
+    .print-table-container {
+        width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        display: block !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        overflow: visible !important;
+
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+    }
+
+
+    /* TABLE */
+    .print-table-container table {
+        width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        margin: 0 !important;
+
+        border-collapse: collapse !important;
+
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+    }
+
+
+    /* REPEAT HEADER */
+    .print-table-container thead {
+        display: table-header-group !important;
+    }
+
+    .print-table-container tbody {
+        display: table-row-group !important;
+    }
+
+
+    /* KEEP EACH ROW TOGETHER */
+    .print-table-container tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+
+    /* CELLS */
+    .print-table-container th,
+    .print-table-container td {
+        overflow: visible !important;
+    }
+
+
+    /* IMAGES */
+    .print-layout img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+
+    /* REMOVE SHADOWS */
+    .print-layout,
+    .print-layout * {
+        box-shadow: none !important;
+    }
+
+
+    /* PRINT COLORS */
+    body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+
+  
+}
+
+.receipt-print-container {
+    position: fixed !important;
+
+    left: -100000px !important;
+    top: 0 !important;
+
+    width: 100% !important;
+
+    display: block !important;
+    visibility: visible !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #ffffff !important;
+
+    overflow: visible !important;
+}
+
+@media print {
+
+    body .receipt-print-container,
+    body .receipt-print-container * {
+        visibility: visible !important;
+    }
+
+    body .receipt-print-root,
+    body .receipt-print-root * {
+        visibility: visible !important;
+    }
+
+    .receipt-print-container {
+        position: absolute !important;
+
+        left: 0 !important;
+        top: 0 !important;
+
+        width: 100% !important;
+
+        display: block !important;
+        visibility: visible !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #ffffff !important;
+
+        overflow: visible !important;
+    }
+
+    .receipt-print-root {
+        position: static !important;
+
+        width: 100% !important;
+
+        display: block !important;
+        visibility: visible !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #ffffff !important;
+
+        overflow: visible !important;
+    }
+}

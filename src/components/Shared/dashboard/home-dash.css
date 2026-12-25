@@ -1,0 +1,199 @@
+/* ===========================
+   Modern White Ant Design Table
+=========================== */
+
+.custom-dark-table .ant-table {
+    background: #ffffff !important;
+}
+
+.custom-dark-table .ant-table-container {
+    background: #ffffff !important;
+    border-radius: 16px;
+}
+
+/* ===========================
+   Header
+=========================== */
+
+.custom-dark-table .ant-table-thead > tr > th {
+    background: linear-gradient(135deg, #0f172a, #1e293b) !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .05em !important;
+    text-transform: uppercase !important;
+    border-bottom: none !important;
+    white-space: nowrap !important;
+}
+
+.custom-dark-table .ant-table-thead > tr > th:first-child {
+    border-top-left-radius: 14px !important;
+}
+
+.custom-dark-table .ant-table-thead > tr > th:last-child {
+    border-top-right-radius: 14px !important;
+}
+
+/* ===========================
+   Body
+=========================== */
+
+.custom-dark-table .ant-table-tbody > tr > td {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    transition: .25s ease;
+    font-size: 14px;
+}
+
+/* Alternate rows */
+
+.custom-dark-table .ant-table-tbody > tr:nth-child(even) > td {
+    background: #fafafa !important;
+}
+
+/* Hover */
+
+.custom-dark-table .ant-table-tbody > tr:hover > td {
+    background: #f0f9ff !important;
+}
+
+/* ===========================
+   Pagination
+=========================== */
+
+.custom-dark-table .ant-pagination {
+    background: #ffffff;
+    margin: 0 !important;
+    padding: 18px !important;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* ===========================
+   Fixed Columns
+=========================== */
+
+.custom-dark-table .ant-table-cell-fix-left,
+.custom-dark-table .ant-table-cell-fix-right {
+    background: inherit !important;
+}
+
+/* ===========================
+   Links
+=========================== */
+
+.custom-dark-table a {
+    color: #0284c7;
+}
+
+.custom-dark-table a:hover {
+    color: #0369a1;
+}
+
+/* ===========================
+   Customer Statement
+=========================== */
+
+#customer-statement-print {
+  display: none !important;
+}
+
+/* ===========================
+   Customer Statement Print
+=========================== */
+
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm 5mm;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  /* Hide the Dashboard, but preserve the statement */
+  body * {
+    visibility: hidden !important;
+  }
+
+  #customer-statement-print,
+  #customer-statement-print * {
+    visibility: visible !important;
+  }
+
+  #customer-statement-print {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  #customer-statement-print .print-layout {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  #customer-statement-print .print-table-container {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #customer-statement-print table {
+    width: 100% !important;
+    height: auto !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+
+  #customer-statement-print thead {
+    display: table-header-group !important;
+  }
+
+  #customer-statement-print tbody {
+    display: table-row-group !important;
+  }
+
+  #customer-statement-print tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #customer-statement-print th,
+  #customer-statement-print td {
+    overflow: visible !important;
+  }
+
+  #customer-statement-print img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
