@@ -29,129 +29,191 @@ const AccountStatement = ({
     });
   };
 
-  const columns = [
-    {
-      title: "#",
-      dataIndex: "no",
-      width: 40,
-      align: "center",
-    },
+// const columns = [
+//   {
+//     title: "#",
+//     dataIndex: "no",
+//     width: 32,
+//     align: "center",
+//   },
+//   {
+//     title: "Date",
+//     dataIndex: "date",
+//     width: 80,
+//     align: "center",
+//     render: (value) => (
+//       <span style={{ whiteSpace: "nowrap" }}>
+//         {value || "-"}
+//       </span>
+//     ),
+//   },
+//   {
+//     title: "Transaction ID",
+//     dataIndex: "transactionId",
+//     width: 110,
+//     render: (value) => (
+//       <span style={{ whiteSpace: "nowrap" }}>
+//         {value || "-"}
+//       </span>
+//     ),
+//   },
+//   {
+//     title: "Transfer No",
+//     dataIndex: "transferNo",
+//     width: 90,
+//     align: "center",
+//     render: (value) => (
+//       <span style={{ whiteSpace: "nowrap" }}>
+//         {value || "-"}
+//       </span>
+//     ),
+//   },
+//   {
+//     title: "Description",
+//     dataIndex: "description",
+//     width: 300,
+//     render: (value) => (
+//       <span
+//         style={{
+//           display: "block",
+//           whiteSpace: "normal",
+//           overflowWrap: "break-word",
+//           wordBreak: "normal",
+//           lineHeight: "1.5",
+//         }}
+//       >
+//         {value || "-"}
+//       </span>
+//     ),
+//   },
+//   {
+//     title: "Debit",
+//     dataIndex: "debit",
+//     width: 85,
+//     align: "right",
+//     render: (value) =>
+//       value !== "" && value !== null && value !== undefined
+//         ? formatAmount(value)
+//         : "-",
+//   },
+//   {
+//     title: "Credit",
+//     dataIndex: "credit",
+//     width: 85,
+//     align: "right",
+//     render: (value) =>
+//       value !== "" && value !== null && value !== undefined
+//         ? formatAmount(value)
+//         : "-",
+//   },
+//   {
+//     title: "Balance",
+//     dataIndex: "balance",
+//     width: 100,
+//     align: "right",
+//     render: (value) =>
+//       value !== "" && value !== null && value !== undefined
+//         ? formatAmount(value)
+//         : "-",
+//   },
+// ];
 
-    {
-      title: "Date",
-      dataIndex: "date",
-      width: 140,
-      render: (value) => (
-        <span
-          style={{
-            display: "inline-block",
-            minWidth: "90px",
-            whiteSpace: "nowrap",
-            wordBreak: "normal",
-            overflowWrap: "normal",
-          }}
-        >
-          {value}
-        </span>
-      ),
-    },
 
-    {
-      title: (
-        <span style={{ whiteSpace: "nowrap" }}>
-          Transaction ID
-        </span>
-      ),
-      dataIndex: "transactionId",
-      width: 180,
-      onHeaderCell: () => ({
-        style: {
-          whiteSpace: "nowrap",
-        },
-      }),
-      render: (value) => (
-        <span style={{ whiteSpace: "nowrap" }}>
-          {value || "-"}
-        </span>
-      ),
-    },
-
-    {
-      title: (
-        <span style={{ whiteSpace: "nowrap" }}>
-          Transfer No
-        </span>
-      ),
-      dataIndex: "transferNo",
-      width: 150,
-      align: "center",
-      onHeaderCell: () => ({
-        style: {
-          whiteSpace: "nowrap",
-        },
-      }),
-      render: (value) => (
-        <span style={{ whiteSpace: "nowrap" }}>
-          {value || "-"}
-        </span>
-      ),
-    },
-
-    {
-      title: "Description",
-      dataIndex: "description",
-      width: 220,
-    },
-
-    {
-      title: "Debit",
-      dataIndex: "debit",
-      width: 100,
-      align: "right",
-      render: (value) =>
-        value !== "" &&
-        value !== null &&
-        value !== undefined
-          ? Number(value).toLocaleString(undefined, {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })
-          : "-",
-    },
-
-    {
-      title: "Credit",
-      dataIndex: "credit",
-      width: 100,
-      align: "right",
-      render: (value) =>
-        value !== "" &&
-        value !== null &&
-        value !== undefined
-          ? Number(value).toLocaleString(undefined, {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })
-          : "",
-    },
-
-    {
-      title: "Balance",
-      dataIndex: "balance",
-      width: 120,
-      align: "right",
-      render: (value) =>
-        value !== "" &&
-        value !== null &&
-        value !== undefined
-          ? Number(value).toLocaleString(undefined, {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })
-          : "",
-    },
-  ];
-
+const columns = [
+  {
+    title: "#",
+    dataIndex: "no",
+    align: "center",
+    render: (value) => (
+      <span style={{ whiteSpace: "nowrap" }}>
+        {value ?? "-"}
+      </span>
+    ),
+  },
+  {
+    title: "Date",
+    dataIndex: "date",
+    align: "center",
+    render: (value) => (
+      <span style={{ whiteSpace: "nowrap" }}>
+        {value || "-"}
+      </span>
+    ),
+  },
+  {
+    title: "Transaction ID",
+    dataIndex: "transactionId",
+    render: (value) => (
+      <span style={{ whiteSpace: "nowrap" }}>
+        {value || "-"}
+      </span>
+    ),
+  },
+  {
+    title: "Transfer No",
+    dataIndex: "transferNo",
+    align: "center",
+    render: (value) => (
+      <span style={{ whiteSpace: "nowrap" }}>
+        {value || "-"}
+      </span>
+    ),
+  },
+  {
+    title: "Description",
+    dataIndex: "description",
+    render: (value) => (
+      <span
+        style={{
+          display: "block",
+          whiteSpace: "normal",
+          overflowWrap: "anywhere",
+          wordBreak: "normal",
+          lineHeight: "1.5",
+          width: "100%",
+        }}
+      >
+        {value || "-"}
+      </span>
+    ),
+  },
+  {
+    title: "Debit",
+    dataIndex: "debit",
+    align: "right",
+    render: (value) => (
+      <span style={{ whiteSpace: "nowrap" }}>
+        {value !== "" && value != null
+          ? formatAmount(value)
+          : "-"}
+      </span>
+    ),
+  },
+  {
+    title: "Credit",
+    dataIndex: "credit",
+    align: "right",
+    render: (value) => (
+      <span style={{ whiteSpace: "nowrap" }}>
+        {value !== "" && value != null
+          ? formatAmount(value)
+          : "-"}
+      </span>
+    ),
+  },
+  {
+    title: "Balance",
+    dataIndex: "balance",
+    align: "right",
+    render: (value) => (
+      <span style={{ whiteSpace: "nowrap" }}>
+        {value !== "" && value != null
+          ? formatAmount(value)
+          : "-"}
+      </span>
+    ),
+  },
+];
   return (
     <PrintLayout
       landscape={landscape}

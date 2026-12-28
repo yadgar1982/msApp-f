@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import * as XLSX from "xlsx";
 import "./transactions.css";
+import Calculator from "./Calculator";
 
 import { useReactToPrint } from "react-to-print";
 import AccountStatement from "../Shared/Export/Statements/AccountStatement";
@@ -30,6 +31,7 @@ import HomeLayout from "../Shared/Layouts/HomeLayout";
 import {
   BankOutlined,
   BookOutlined,
+  CalculatorOutlined,
   CameraOutlined,
   DownloadOutlined,
   CheckOutlined,
@@ -52,6 +54,7 @@ import {
   CalendarOutlined,
   WalletOutlined,
   WalletFilled,
+  CalculatorTwoTone,
 } from "@ant-design/icons";
 import SignatureCanvas from "react-signature-canvas";
 import Webcam from "react-webcam";
@@ -126,6 +129,7 @@ const Transactions = () => {
   const [activeHistoryTab, setActiveHistoryTab] = useState("1");
   const [historyPage, setHistoryPage] = useState(1);
   const [statementOrientation, setStatementOrientation] = useState("portrait");
+  const [calculatorOpen, setCalculatorOpen] = useState(false);
   const httpReq = http();
 
   const dispatch = useDispatch();
@@ -1779,13 +1783,25 @@ body {
 
   // Create transaction
 
-  const getNetAmount = (grossAmount) => {
-    const commission = Number(
-      form.getFieldValue("comission") ?? commissionFee ?? 0,
-    );
 
-    return Math.max(Number(grossAmount || 0) - commission, 0);
-  };
+
+  const getNetAmount = (grossAmount) => {
+  const commission = Number(
+    form.getFieldValue("comission") ?? commissionFee ?? 0,
+  );
+
+  const transactionType = form.getFieldValue("transactionType");
+
+  const amount = Number(grossAmount || 0);
+
+  // DEBIT: Add commission
+  if (transactionType === "debit") {
+    return amount + commission;
+  }
+
+  // CREDIT: Deduct commission
+  return Math.max(amount - commission, 0);
+};
 
   // Amount + Rate = Exchanged Amount
   const calculateExchangedAmount = (
@@ -1799,7 +1815,7 @@ body {
     if (netAmount <= 0) return;
 
     if (safeRate <= 0) {
-      const sameAmount = Number(grossAmount || 0);
+      const sameAmount = netAmount;
 
       setConvertedAmount(sameAmount);
       setFinalAmount(sameAmount);
@@ -1852,7 +1868,15 @@ body {
     const commission = Number(
       form.getFieldValue("comission") || commissionFee || 0,
     );
-    const grossAmount = Number((netAmount + commission).toFixed(2));
+    const transactionType = form.getFieldValue("transactionType");
+
+const grossAmount = Number(
+  (
+    transactionType === "debit"
+      ? netAmount - commission
+      : netAmount + commission
+  ).toFixed(2)
+);
 
     setAmount(grossAmount);
 
@@ -2211,7 +2235,7 @@ body {
             fullname: toAccount.fullname,
             toFullname: toAccount.fullname,
             currency: selectedToCurrency,
-            vaultAmount: Math.max(0, originalAmount - commission),
+            vaultAmount: originalAmount,
             transactionType: "credit",
             transaction: "exchange",
 
@@ -2400,7 +2424,10 @@ body {
       : vaultAmount;
 
     // GET EXCHANGED AMOUNT
-    const netAmount = Math.max(originalAmount - comission, 0);
+    const netAmount =
+  record.transactionType === "debit"
+    ? originalAmount + comission
+    : Math.max(originalAmount - comission, 0);
     const exchangeRate = Number(record.exchangeRate || 1);
 
     const exchangedAmount = isTransferOrExchange
@@ -2551,7 +2578,7 @@ body {
               amount: exchangedAmount,
               finalAmount: exchangedAmount,
               currency: exdCurrency,
-              vaultAmount: Math.max(0, originalAmount - commission),
+              vaultAmount: originalAmount,
             },
           ];
         } else {
@@ -2800,8 +2827,8 @@ body {
         values.transaction !== "transfer" &&
         values.transaction !== "exchange"
       ) {
-        const vaultCreditAmt = Math.max(0, originalAmount);
-        const vaultDebitAmt = Math.max(0, originalAmount - commission);
+       const vaultCreditAmt = originalAmount;
+       const vaultDebitAmt = originalAmount;
 
         const vaultData = {
           fullname: updatedFullname,
@@ -4272,6 +4299,23 @@ Details: ${record.details || ""}
 
               <Space>
                 <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-2 shadow-inner">
+                  
+                  <Button
+                 
+                    onClick={() => setCalculatorOpen(true)}
+                    className="group !flex !h-11 !w-11 !items-center !justify-center
+                    !rounded-xl !border !border-blue-300
+                    !bg-gradient-to-b !from-white !via-blue-50 !to-blue-200
+                    !text-blue-700
+                    !shadow-[0_4px_0_#93c5fd,0_6px_10px_rgba(37,99,235,0.20)]
+                    transition-all duration-200
+                    hover:!-translate-y-1 hover:!border-blue-400
+                    hover:!from-blue-500 hover:!to-indigo-600 hover:!text-white
+                    hover:!shadow-[0_6px_0_#3730a3,0_10px_18px_rgba(37,99,235,0.30)]
+                    active:!translate-y-1 active:!shadow-none"
+                  >
+                   <CalculatorTwoTone className="text-2xl" />
+                  </Button>
                   {/* CALCULATE */}
                   <Button
                     type="text"
@@ -4331,6 +4375,7 @@ Details: ${record.details || ""}
                   >
                     <ReloadOutlined className="!text-xl transition-transform duration-300 group-hover:rotate-180" />
                   </Button>
+                 
                 </div>
               </Space>
             </div>
@@ -5874,6 +5919,14 @@ Details: ${record.details || ""}
           </div>
         )}
       </div>
+      <Calculator
+  open={calculatorOpen}
+  onClose={() => setCalculatorOpen(false)}
+  onUse={(amount) => {
+    form.setFieldValue("amount", Number(amount));
+  }}
+  currencySymbol="$"
+/>
     </HomeLayout>
   );
 };
