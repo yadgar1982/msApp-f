@@ -1,8 +1,7 @@
 import { Button } from "antd";
 import { Link } from "react-router-dom";
 import { LockOutlined, HomeOutlined } from "@ant-design/icons";
-const LOGIN_PATH =
-  import.meta.env.VITE_LOGIN_PATH || "/login";
+
 const NotFound = () => {
   return (
     <div className="relative min-h-screen overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#03111F] via-[#0B2239] to-[#071A2C] px-6">
@@ -38,23 +37,13 @@ const NotFound = () => {
         {/* Buttons */}
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
 
-          <Link to={LOGIN_PATH}>
-            <Button
-              type="primary"
-              size="large"
-              icon={<HomeOutlined />}
-              className="!h-12 !px-8 !rounded-xl !font-semibold"
-            >
-              Back to Login
-            </Button>
-          </Link>
-
+          
           <Button
             size="large"
             onClick={() => window.location.href = "/"}
             className="!h-12 !px-8 !rounded-xl"
           >
-            Go to website
+            Back to Main Page
           </Button>
 
         </div>
